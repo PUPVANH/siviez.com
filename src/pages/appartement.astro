@@ -1,60 +1,52 @@
 ---
 // /appartement — Rosablanche C34, the ski-in/ski-out apartment (Airbnb booking).
-import Analytics from '@vercel/analytics/astro';
+// Uses the shared Layout (head, fonts, analytics) but NOT global.css: this page has its own styling below.
+import Layout from '../layouts/Layout.astro';
 import SiviezNav from '../components/SiviezNav.astro';
----
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rosablanche C34 · Ski-in/ski-out apartment Siviez · 4 Vallées</title>
-<meta name="description" content="Spacious ski-in/ski-out mountain apartment for 7 in Siviez, at the heart of the 4 Vallées ski area (410 km of pistes). South-facing terrace, free parking. Book on Airbnb.">
-<link rel="canonical" href="https://siviez.com/appartement">
-<link rel="icon" type="image/svg+xml" href="/favicons/siviez.svg">
 
-<meta property="og:type" content="website">
-<meta property="og:title" content="Rosablanche C34 · Ski-in apartment in Siviez">
-<meta property="og:description" content="Spacious mountain apartment for 7 in the heart of the 4 Vallées ski area. Ski-in/ski-out. Book via Airbnb.">
-<meta property="og:image" content="https://siviez.com/photos/village/lac-de-cleuson-dam-view.jpg">
-<meta property="og:url" content="https://siviez.com/appartement">
+const pageTitle = 'Rosablanche C34 · Ski-in/ski-out apartment Siviez · 4 Vallées';
+const pageDescription = 'Spacious ski-in/ski-out mountain apartment for 7 in Siviez, at the heart of the 4 Vallées ski area (410 km of pistes). South-facing terrace, free parking. Book on Airbnb.';
+const shareImage = 'https://siviez.com/photos/apartment/rosablanche-c34-balcony-view.jpg';
 
-<script type="application/ld+json">
-{
+// Structured data for Google (type "VacationRental")
+const schema = {
   "@context": "https://schema.org",
   "@type": "VacationRental",
   "name": "Rosablanche C34 — Ski-in/ski-out apartment in Siviez",
   "description": "Spacious mountain apartment for up to 7 in Siviez, Valais, Switzerland. Ski-in/ski-out access to the 4 Vallées ski area (410 km of pistes).",
   "url": "https://siviez.com/appartement",
-  "identifier": {"@type": "PropertyValue","propertyID": "Airbnb","value": "10012437"},
-  "image": ["https://siviez.com/photos/village/lac-de-cleuson-dam-view.jpg","https://siviez.com/photos/hike/printse-valley-towards-grand-desert.jpg","https://siviez.com/photos/apartment/rosablanche-c34-view-printse-valley.jpg"],
-  "address": {"@type": "PostalAddress","addressLocality": "Siviez","addressRegion": "Valais","postalCode": "1997","addressCountry": "CH"},
-  "geo": {"@type": "GeoCoordinates","latitude": 46.13471,"longitude": 7.31674},
+  "identifier": { "@type": "PropertyValue", "propertyID": "Airbnb", "value": "10012437" },
+  "image": [
+    "https://siviez.com/photos/apartment/rosablanche-c34-balcony-view.jpg",
+    "https://siviez.com/photos/apartment/rosablanche-c34-living-room.jpg",
+    "https://siviez.com/photos/apartment/rosablanche-c34-living-kitchen.jpg",
+    "https://siviez.com/photos/apartment/rosablanche-c34-bedroom-bunks.jpg",
+    "https://siviez.com/photos/apartment/rosablanche-c34-view-printse-valley.jpg"
+  ],
+  "address": { "@type": "PostalAddress", "addressLocality": "Siviez", "addressRegion": "Valais", "postalCode": "1997", "addressCountry": "CH" },
+  "geo": { "@type": "GeoCoordinates", "latitude": 46.13471, "longitude": 7.31674 },
   "containsPlace": {
     "@type": "Accommodation",
     "additionalType": "EntirePlace",
-    "occupancy": {"@type": "QuantitativeValue","maxValue": 7},
+    "occupancy": { "@type": "QuantitativeValue", "maxValue": 7 },
     "numberOfBedrooms": 1,
     "numberOfBathroomsTotal": 2,
     "amenityFeature": [
-      {"@type": "LocationFeatureSpecification","name": "Ski-in/ski-out","value": true},
-      {"@type": "LocationFeatureSpecification","name": "Free parking","value": true},
-      {"@type": "LocationFeatureSpecification","name": "South-facing terrace","value": true}
+      { "@type": "LocationFeatureSpecification", "name": "Ski-in/ski-out", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Free parking", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "South-facing terrace", "value": true }
     ]
   },
   "numberOfRooms": 1,
-  "occupancy": {"@type": "QuantitativeValue","maxValue": 7},
-  "aggregateRating": {"@type": "AggregateRating","ratingValue": "4.81","reviewCount": 37,"bestRating": "5"},
-  "potentialAction": {"@type": "ReserveAction","target": "https://www.airbnb.com/rooms/10012437","name": "Book on Airbnb"}
-}
-</script>
+  "occupancy": { "@type": "QuantitativeValue", "maxValue": 7 },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.81", "reviewCount": 37, "bestRating": "5" },
+  "potentialAction": { "@type": "ReserveAction", "target": "https://www.airbnb.com/rooms/10012437", "name": "Book on Airbnb" }
+};
+---
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
-<Analytics />
-</head>
-<body>
+<Layout title={pageTitle} description={pageDescription} ogImage={shareImage}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+
   <div class="siviez-page">
 
     <SiviezNav />
@@ -301,57 +293,8 @@ import SiviezNav from '../components/SiviezNav.astro';
     font-family: 'Inter', system-ui, sans-serif;
   }
 
-  /* Full-bleed by resetting body margin implicitly — Layout uses default body */
   .siviez-page * { box-sizing: border-box; }
   .siviez-page a { color: inherit; }
-
-  /* ===== TOPBAR ===== */
-  .sv-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 20px 32px;
-    display: flex; justify-content: space-between; align-items: center;
-    transition: all 0.4s ease;
-    background: transparent;
-  }
-  .sv-topbar.scrolled {
-    background: rgba(251, 250, 246, 0.92);
-    backdrop-filter: blur(12px);
-    padding: 14px 32px;
-    border-bottom: 1px solid rgba(14, 107, 111, 0.1);
-  }
-  .sv-brand {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--sv-snow); text-decoration: none;
-    transition: color 0.4s;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .sv-topbar.scrolled .sv-brand { color: var(--sv-forest); }
-  .sv-brand::before { content: '←'; font-size: 14px; transition: transform 0.3s; }
-  .sv-brand:hover::before { transform: translateX(-4px); }
-
-  .sv-lang {
-    display: flex; gap: 4px;
-    background: rgba(251, 250, 246, 0.15);
-    padding: 4px; border-radius: 100px;
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,0.2);
-  }
-  .sv-topbar.scrolled .sv-lang {
-    background: rgba(14, 107, 111, 0.08);
-    border-color: rgba(14, 107, 111, 0.15);
-  }
-  .sv-lang-btn {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
-    padding: 6px 12px; border: none; background: transparent;
-    color: var(--sv-snow); cursor: pointer;
-    border-radius: 100px; transition: all 0.3s;
-  }
-  .sv-topbar.scrolled .sv-lang-btn { color: var(--sv-forest); }
-  .sv-lang-btn.active { background: var(--sv-gold); color: var(--sv-forest); }
-  .sv-lang-btn:hover:not(.active) { background: rgba(255,255,255,0.1); }
-  .sv-topbar.scrolled .sv-lang-btn:hover:not(.active) { background: rgba(14, 107, 111, 0.1); }
 
   /* ===== FLOATING CTA ===== */
   .sv-float {
@@ -823,7 +766,6 @@ import SiviezNav from '../components/SiviezNav.astro';
     .sv-hero-content { padding: 0 6vw 60px; }
     .sv-facts { padding: 24px 6vw; }
     .sv-final { padding: 100px 6vw; }
-    .sv-topbar { padding: 16px 20px; }
     .sv-float { bottom: 16px; right: 16px; padding: 12px 20px; }
   }
 
@@ -1033,40 +975,14 @@ import SiviezNav from '../components/SiviezNav.astro';
       }
     };
 
-    function setLanguage(lang) {
-      document.documentElement.lang = lang;
-      document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n');
-        if (translations[lang] && translations[lang][key]) {
-          el.innerHTML = translations[lang][key];
-        }
-      });
-      document.querySelectorAll('.sv-lang-btn').forEach(function(btn) {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
-      try { localStorage.setItem('siviez-lang', lang); } catch(e) {}
-    }
+    // Taalwissel: de gedeelde code staat in src/components/SiviezNav.astro
+    siviezLanguage(translations, { html: true });
 
-    document.querySelectorAll('.sv-lang-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() { setLanguage(btn.dataset.lang); });
-    });
-
-    var savedLang = null;
-    try { savedLang = localStorage.getItem('siviez-lang'); } catch(e) {}
-    if (savedLang && translations[savedLang]) {
-      setLanguage(savedLang);
-    } else {
-      var browserLang = (navigator.language || 'en').slice(0, 2);
-      if (translations[browserLang]) setLanguage(browserLang);
-    }
-
-    var topbar = document.getElementById('svTopbar');
     var floatCta = document.getElementById('svFloat');
     var heroBg = document.getElementById('svHeroBg');
 
     window.addEventListener('scroll', function() {
       var y = window.scrollY;
-      if (topbar) topbar.classList.toggle('scrolled', y > 80);
       if (floatCta) floatCta.classList.toggle('visible', y > window.innerHeight * 0.6);
       if (heroBg && y < window.innerHeight) {
         heroBg.style.transform = 'scale(1.05) translateY(' + (y * 0.3) + 'px)';
@@ -1092,11 +1008,6 @@ import SiviezNav from '../components/SiviezNav.astro';
       }
     });
   });
-  window.addEventListener('siviez-lang-change', function(e) {
-    var setLangFn = window.setLanguage;
-    if (typeof setLangFn === 'function') setLangFn(e.detail.lang);
-  });
 </script>
 
-</body>
-</html>
+</Layout>

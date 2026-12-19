@@ -22,7 +22,7 @@ const isStay = pathname.startsWith('/appartement');
     </ul>
 
     <div class="nav-lang">
-      <button data-lang="nl" class="active">NL</button>
+      <button data-lang="nl">NL</button>
       <button data-lang="en">EN</button>
       <button data-lang="fr">FR</button>
     </div>
@@ -99,20 +99,40 @@ const isStay = pathname.startsWith('/appartement');
 </style>
 
 <script is:inline>
-  document.querySelectorAll('.siviez-nav .nav-lang button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const lang = btn.dataset.lang;
-      window.dispatchEvent(new CustomEvent('siviez-lang-change', { detail: { lang } }));
-      document.querySelectorAll('.siviez-nav .nav-lang button').forEach(b => {
-        b.classList.toggle('active', b.dataset.lang === lang);
+  // ── Taalwissel (NL / EN / FR) — één gedeelde versie voor de hele site ──
+  // Elke pagina heeft onderaan haar eigen vertalingen en roept dan aan:
+  //   siviezLanguage(translations)                 -> vult teksten in als gewone tekst
+  //   siviezLanguage(translations, { html: true }) -> laat ook <em> e.d. toe (appartement)
+  // De gekozen taal wordt onthouden (localStorage). Eerste bezoek: taal van de browser,
+  // anders Engels.
+  window.siviezLanguage = function (translations, options) {
+    var useHtml = options && options.html;
+    var buttons = document.querySelectorAll('.siviez-nav .nav-lang button');
+
+    function setLang(lang) {
+      if (!translations[lang]) lang = 'en';
+      var dict = translations[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var text = dict[el.getAttribute('data-i18n')];
+        if (!text) return;
+        if (useHtml) el.innerHTML = text; else el.textContent = text;
       });
-      try { localStorage.setItem('siviez-lang', lang); } catch(e){}
+      buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lang); });
+      try { localStorage.setItem('siviez-lang', lang); } catch (e) {}
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.dataset.lang); });
     });
-  });
-  try {
-    const stored = localStorage.getItem('siviez-lang') || 'nl';
-    document.querySelectorAll('.siviez-nav .nav-lang button').forEach(b => {
-      b.classList.toggle('active', b.dataset.lang === stored);
-    });
-  } catch(e) {}
+
+    var start = 'en';
+    try {
+      var stored = localStorage.getItem('siviez-lang');
+      var browser = (navigator.language || '').slice(0, 2);
+      if (translations[stored]) start = stored;
+      else if (translations[browser]) start = browser;
+    } catch (e) {}
+    setLang(start);
+  };
 </script>

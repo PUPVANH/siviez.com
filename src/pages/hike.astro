@@ -2,6 +2,7 @@
 // /hike — The Grand Lac loop (Siviez–Combatseline–Lac de Cleuson–Lac du Grand Désert)
 // with full segment breakdown, 5 route variants, the Saint-Laurent refuge, and
 // four more trails from Siviez. Trilingual NL/EN/FR via the shared siviez-lang switch.
+import '../styles/global.css';
 import Layout from '../layouts/Layout.astro';
 import SiviezNav from '../components/SiviezNav.astro';
 
@@ -580,20 +581,7 @@ const schema = {
     }
   };
 
-  function setLang(lang) {
-    const dict = translations[lang] || translations.en;
-    document.querySelectorAll('[data-i18n]').forEach(function(el) {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
-    });
-    try { localStorage.setItem('siviez-lang', lang); } catch(e){}
-  }
-  window.addEventListener('siviez-lang-change', function(e) { setLang(e.detail.lang); });
-  let initial = 'en';
-  try {
-    const stored = localStorage.getItem('siviez-lang');
-    if (stored) initial = stored;
-    else if (navigator.language) { const b = navigator.language.slice(0,2); if (translations[b]) initial = b; }
-  } catch(e) {}
-  setLang(initial);
+
+  // Taalwissel: de gedeelde code staat in src/components/SiviezNav.astro
+  siviezLanguage(translations);
 </script>

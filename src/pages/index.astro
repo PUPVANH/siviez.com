@@ -1,5 +1,6 @@
 ---
 // Homepage (/) — Siviez village overview with 4 entry points: Hike, Ski, Discover, Stay.
+import '../styles/global.css';
 import Layout from '../layouts/Layout.astro';
 import SiviezNav from '../components/SiviezNav.astro';
 
@@ -40,6 +41,12 @@ const schema = {
 ---
 
 <Layout title={pageTitle} description={pageDescription}>
+  <Fragment slot="head">
+    <!-- Preload the hero photo (only needed on the homepage) - a different size per screen width -->
+    <link rel="preload" as="image" href="/photos/hero/cleuson-hero-wide.jpg" media="(min-width: 901px)" />
+    <link rel="preload" as="image" href="/photos/hero/cleuson-hero.jpg" media="(min-width: 701px) and (max-width: 900px)" />
+    <link rel="preload" as="image" href="/photos/hero/cleuson-hero-medium.jpg" media="(max-width: 700px)" />
+  </Fragment>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <SiviezNav />
 
@@ -636,25 +643,7 @@ const schema = {
     }
   };
 
-  function setLang(lang) {
-    const dict = translations[lang] || translations.en;
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
-    });
-    try { localStorage.setItem('siviez-lang', lang); } catch(e){}
-  }
 
-  window.addEventListener('siviez-lang-change', (e) => setLang(e.detail.lang));
-
-  let initialLang = 'nl';
-  try {
-    const stored = localStorage.getItem('siviez-lang');
-    if (stored) initialLang = stored;
-    else if (navigator.language) {
-      const brw = navigator.language.slice(0, 2);
-      if (translations[brw]) initialLang = brw;
-    }
-  } catch(e) {}
-  setLang(initialLang);
+  // Taalwissel: de gedeelde code staat in src/components/SiviezNav.astro
+  siviezLanguage(translations);
 </script>

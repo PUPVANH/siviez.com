@@ -1,6 +1,7 @@
 ---
 // /ski — winter guide: the 4 Vallées ski area, the three lifts from Siviez,
 // ski-in/ski-out, and the ESS Nendaz ski school. Trilingual NL/EN/FR.
+import '../styles/global.css';
 import Layout from '../layouts/Layout.astro';
 import SiviezNav from '../components/SiviezNav.astro';
 
@@ -18,7 +19,7 @@ const schema = {
 };
 ---
 
-<Layout title={pageTitle} description={pageDescription} ogImage="https://siviez.com/photos/ski/siviez-village-winter-snow.avif">
+<Layout title={pageTitle} description={pageDescription} ogImage="https://siviez.com/photos/ski/siviez-village-winter-snow.jpg">
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <SiviezNav />
 
@@ -373,20 +374,7 @@ const schema = {
     }
   };
 
-  function setLang(lang) {
-    const dict = translations[lang] || translations.en;
-    document.querySelectorAll('[data-i18n]').forEach(function(el) {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
-    });
-    try { localStorage.setItem('siviez-lang', lang); } catch(e){}
-  }
-  window.addEventListener('siviez-lang-change', function(e) { setLang(e.detail.lang); });
-  let initial = 'en';
-  try {
-    const stored = localStorage.getItem('siviez-lang');
-    if (stored) initial = stored;
-    else if (navigator.language) { const b = navigator.language.slice(0,2); if (translations[b]) initial = b; }
-  } catch(e) {}
-  setLang(initial);
+
+  // Taalwissel: de gedeelde code staat in src/components/SiviezNav.astro
+  siviezLanguage(translations);
 </script>

@@ -50,12 +50,15 @@ siviez.com/
 │   │   ├── index.astro         # Homepage (/) — village overview + 4 sections
 │   │   ├── hike.astro          # /hike  — hiking guide
 │   │   ├── ski.astro           # /ski   — winter & ski area
+│   │   ├── discover/
+│   │   │   └── village.astro   # /discover/village — the village guide
 │   │   └── appartement.astro   # /appartement — the apartment (Airbnb)
 │   ├── styles/
 │   │   └── global.css          # Global styles & CSS variables
 │   └── data/
 │       └── siviez-places.json  # Local knowledge base (restaurants, lifts, landmarks)
 │
+├── docs/                       # Old update notes (history only, not part of the site)
 ├── astro.config.mjs            # Astro config (site URL, sitemap integration)
 ├── vercel.json                 # Redirects (www → apex)
 ├── package.json
@@ -94,11 +97,20 @@ When adding a photo:
 | `/`             | `pages/index.astro`      | Village overview, 4 entry points |
 | `/hike`         | `pages/hike.astro`       | Hiking guide (trails, bisses)    |
 | `/ski`          | `pages/ski.astro`        | Winter & 4 Vallées ski area      |
+| `/discover/village` | `pages/discover/village.astro` | Village guide          |
 | `/appartement`  | `pages/appartement.astro`| Rosablanche C34 apartment        |
 
-The **navigation** lives in `src/components/SiviezNav.astro` and is included on
-every page. The **`<head>`** (meta tags, Open Graph, fonts, analytics) lives in
-`src/layouts/Layout.astro`.
+The **navigation** (incl. the language switch) lives in
+`src/components/SiviezNav.astro` and is included on every page.
+
+The **`<head>`** (meta tags, Open Graph, fonts, analytics) lives in
+`src/layouts/Layout.astro` and is used by **every** page. A page passes its own
+`title`, `description` and `ogImage`; extra head tags for one page go in
+`<Fragment slot="head">` (the homepage uses this to preload its hero photo).
+
+**Styling:** the guide pages import `src/styles/global.css`. The apartment page
+does not — it has its own styling (own colours, `--sv-…` variables) in its
+`<style>` block.
 
 ---
 
@@ -117,6 +129,11 @@ The site is written in English and switches to Dutch/French **client-side**
 (a language toggle in the nav, stored in `localStorage` under `siviez-lang`).
 Text that should translate carries a `data-i18n="key"` attribute; the
 translation dictionaries live in a `<script>` block at the bottom of each page.
+
+The switching logic exists **once**, in `SiviezNav.astro`. Each page ends its
+script with `siviezLanguage(translations);` (the apartment page uses
+`{ html: true }` so translations may contain `<em>`). First visit: browser
+language if it is NL/EN/FR, otherwise English.
 
 > Note: this is client-side only. Search engines index the English (default)
 > content. Per-language URLs (`/en/`, `/fr/`, `/nl/`) with `hreflang` are a
@@ -163,7 +180,8 @@ After a build, verify:
   should suit its context.
 - **Analytics events** use `data-track="event_name"` attributes; a small script
   per page forwards clicks to Vercel Analytics.
-- **CSS variables** (colours, fonts) are defined once in `global.css`.
+- **CSS variables** (colours, fonts) are defined in `global.css` (guide pages)
+  and in `appartement.astro` (apartment page).
 
 ---
 
