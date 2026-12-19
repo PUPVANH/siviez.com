@@ -58,7 +58,7 @@ siviez.com/
 │   └── data/
 │       └── siviez-places.json  # Local knowledge base (restaurants, lifts, landmarks)
 │
-├── docs/                       # Old update notes (history only, not part of the site)
+├── docs/                       # Work documents (handleiding, roadbook, texts & SEO) + old update notes — not part of the site
 ├── astro.config.mjs            # Astro config (site URL, sitemap integration)
 ├── vercel.json                 # Redirects (www → apex)
 ├── package.json
