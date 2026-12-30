@@ -23,7 +23,7 @@ const NAV_TEXT = {
   fr: { book: 'Réserver', bookAirbnb: 'Réserver sur Airbnb' },
 };
 // Links that point to files, not pages — never get a /nl/ or /fr/ in front
-const NOT_PAGES = /^\/(photos|logo|_astro|favicon|_vercel|nl\/|fr\/)|\.[a-z0-9]+$/i;
+const NOT_PAGES = /^\/(photos|logo|map|_astro|favicon|_vercel|nl\/|fr\/)|\.[a-z0-9]+$/i;
 
 const meta = JSON.parse(readFileSync('src/data/page-meta.json', 'utf8'));
 const pages = Object.keys(meta).filter((p) => p.startsWith('/'));
