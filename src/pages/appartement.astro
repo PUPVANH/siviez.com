@@ -34,7 +34,15 @@ const schema = {
     "amenityFeature": [
       { "@type": "LocationFeatureSpecification", "name": "Ski-in/ski-out", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Free parking", "value": true },
-      { "@type": "LocationFeatureSpecification", "name": "South-facing terrace", "value": true }
+      { "@type": "LocationFeatureSpecification", "name": "South-facing terrace", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Wifi", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Kitchen", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Elevator", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Bathtub", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Heating", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Self check-in", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "TV", "value": false },
+      { "@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": false }
     ]
   },
   "numberOfRooms": 1,
@@ -196,6 +204,62 @@ const faqSchema = {
               <li><span class="sv-fi">02</span><span data-i18n="inside.f2">Fully equipped kitchen incl. raclette & fondue set</span></li>
               <li><span class="sv-fi">03</span><span data-i18n="inside.f3">South-facing terrace with mountain views</span></li>
               <li><span class="sv-fi">04</span><span data-i18n="inside.f4">Free parking · Wi-Fi · Elevator · Ski storage</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOORZIENINGEN (bron: Airbnb-lijst). Teksten in 3 talen: zie translations onderaan (sleutels "amen."). -->
+    <section id="amenities" class="sv-section sv-section-ivory">
+      <div class="sv-container">
+        <div class="sv-reveal">
+          <div class="sv-kicker" data-i18n="amen.kicker">Amenities</div>
+          <h2 class="sv-title" data-i18n="amen.title">Everything you <em>need</em>.</h2>
+        </div>
+        <div class="sv-amen">
+          <div class="sv-amen-group sv-reveal">
+            <h4 data-i18n="amen.kitchen">Kitchen</h4>
+            <ul>
+              <li data-i18n="amen.kitchen.1">Fully equipped kitchen</li>
+              <li data-i18n="amen.kitchen.2">Oven & microwave</li>
+              <li data-i18n="amen.kitchen.3">Refrigerator</li>
+              <li data-i18n="amen.kitchen.4">Coffee maker & toaster</li>
+              <li data-i18n="amen.kitchen.5">Pots, pans, oil, salt & pepper</li>
+              <li data-i18n="amen.kitchen.6">Dishes & cutlery</li>
+              <li data-i18n="amen.kitchen.7">Raclette & fondue set</li>
+            </ul>
+          </div>
+          <div class="sv-amen-group sv-reveal">
+            <h4 data-i18n="amen.comfort">Comfort</h4>
+            <ul>
+              <li data-i18n="amen.comfort.1">Bathtub & hot water</li>
+              <li data-i18n="amen.comfort.2">Heating</li>
+              <li data-i18n="amen.comfort.3">Wi-Fi</li>
+              <li data-i18n="amen.comfort.4">Board games</li>
+              <li data-i18n="amen.comfort.5">Smoke alarm</li>
+            </ul>
+          </div>
+          <div class="sv-amen-group sv-reveal">
+            <h4 data-i18n="amen.outside">Outside & building</h4>
+            <ul>
+              <li data-i18n="amen.outside.1">Ski-in/ski-out</li>
+              <li data-i18n="amen.outside.2">South-facing terrace</li>
+              <li data-i18n="amen.outside.3">Free parking on site</li>
+              <li data-i18n="amen.outside.4">Elevator</li>
+              <li data-i18n="amen.outside.5">Ski storage in the basement</li>
+              <li data-i18n="amen.outside.6">Outdoor playground</li>
+              <li data-i18n="amen.outside.7">Laundromat in the building</li>
+              <li data-i18n="amen.outside.8">Self check-in with lockbox</li>
+            </ul>
+          </div>
+          <div class="sv-amen-group sv-amen-not sv-reveal">
+            <h4 data-i18n="amen.not">Not available</h4>
+            <ul>
+              <li data-i18n="amen.not.1">TV</li>
+              <li data-i18n="amen.not.2">Washer & dryer (laundromat downstairs)</li>
+              <li data-i18n="amen.not.3">Air conditioning</li>
+              <li data-i18n="amen.not.4">Bed linen & towels (bring your own)</li>
             </ul>
           </div>
         </div>
@@ -794,6 +858,23 @@ const faqSchema = {
     color: var(--sv-charcoal); margin-top: 6px; opacity: 0.7;
   }
 
+  /* ===== AMENITIES ===== */
+  .sv-amen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-top: 48px; }
+  .sv-amen-group h4 {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--sv-teal); margin-bottom: 16px;
+  }
+  .sv-amen-group ul { list-style: none; padding: 0; margin: 0; }
+  .sv-amen-group li {
+    padding: 10px 0 10px 22px; position: relative; line-height: 1.5;
+    color: var(--sv-charcoal); border-bottom: 1px solid rgba(30, 58, 52, 0.1);
+  }
+  .sv-amen-group li::before { content: '✓'; position: absolute; left: 0; color: var(--sv-gold); }
+  .sv-amen-not li { color: rgba(42, 42, 42, 0.55); }
+  .sv-amen-not li::before { content: '–'; color: rgba(42, 42, 42, 0.4); }
+  @media (max-width: 1000px) { .sv-amen { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .sv-amen { grid-template-columns: 1fr; gap: 28px; } }
+
   /* ===== FAQ ===== */
   .sv-faq-list { max-width: 820px; margin-top: 40px; }
   .sv-faq-item { border-top: 1px solid rgba(30, 58, 52, 0.15); }
@@ -953,6 +1034,36 @@ const faqSchema = {
         "reviews.communication": "Communication", "reviews.accuracy": "Accuracy",
         "reviews.cleanliness": "Cleanliness", "reviews.value": "Value",
         "final.title": "Ready for the <em>mountains</em>?",
+        "amen.kicker": "Amenities",
+        "amen.title": "Everything you <em>need</em>.",
+        "amen.kitchen": "Kitchen",
+        "amen.kitchen.1": "Fully equipped kitchen",
+        "amen.kitchen.2": "Oven & microwave",
+        "amen.kitchen.3": "Refrigerator",
+        "amen.kitchen.4": "Coffee maker & toaster",
+        "amen.kitchen.5": "Pots, pans, oil, salt & pepper",
+        "amen.kitchen.6": "Dishes & cutlery",
+        "amen.kitchen.7": "Raclette & fondue set",
+        "amen.comfort": "Comfort",
+        "amen.comfort.1": "Bathtub & hot water",
+        "amen.comfort.2": "Heating",
+        "amen.comfort.3": "Wi-Fi",
+        "amen.comfort.4": "Board games",
+        "amen.comfort.5": "Smoke alarm",
+        "amen.outside": "Outside & building",
+        "amen.outside.1": "Ski-in/ski-out",
+        "amen.outside.2": "South-facing terrace",
+        "amen.outside.3": "Free parking on site",
+        "amen.outside.4": "Elevator",
+        "amen.outside.5": "Ski storage in the basement",
+        "amen.outside.6": "Outdoor playground",
+        "amen.outside.7": "Laundromat in the building",
+        "amen.outside.8": "Self check-in with lockbox",
+        "amen.not": "Not available",
+        "amen.not.1": "TV",
+        "amen.not.2": "Washer & dryer (laundromat downstairs)",
+        "amen.not.3": "Air conditioning",
+        "amen.not.4": "Bed linen & towels (bring your own)",
         "faq.kicker": "Questions",
         "faq.title": "Good to <em>know</em> before you book.",
         "faq.q1": "Is it really ski-in/ski-out?",
@@ -1031,6 +1142,36 @@ const faqSchema = {
         "reviews.communication": "Communicatie", "reviews.accuracy": "Beschrijving",
         "reviews.cleanliness": "Netheid", "reviews.value": "Prijs-kwaliteit",
         "final.title": "Klaar voor de <em>bergen</em>?",
+        "amen.kicker": "Voorzieningen",
+        "amen.title": "Alles wat je <em>nodig</em> hebt.",
+        "amen.kitchen": "Keuken",
+        "amen.kitchen.1": "Volledig uitgeruste keuken",
+        "amen.kitchen.2": "Oven & microgolf",
+        "amen.kitchen.3": "Koelkast",
+        "amen.kitchen.4": "Koffiezet & broodrooster",
+        "amen.kitchen.5": "Potten, pannen, olie, peper & zout",
+        "amen.kitchen.6": "Servies & bestek",
+        "amen.kitchen.7": "Raclette- & fondueset",
+        "amen.comfort": "Comfort",
+        "amen.comfort.1": "Bad & warm water",
+        "amen.comfort.2": "Verwarming",
+        "amen.comfort.3": "Wifi",
+        "amen.comfort.4": "Gezelschapsspellen",
+        "amen.comfort.5": "Rookmelder",
+        "amen.outside": "Buiten & gebouw",
+        "amen.outside.1": "Ski-in/ski-out",
+        "amen.outside.2": "Terras op het zuiden",
+        "amen.outside.3": "Gratis parking bij het gebouw",
+        "amen.outside.4": "Lift",
+        "amen.outside.5": "Skiberging in de kelder",
+        "amen.outside.6": "Speeltuin buiten",
+        "amen.outside.7": "Wasserette in het gebouw",
+        "amen.outside.8": "Zelf inchecken met sleutelkluisje",
+        "amen.not": "Niet aanwezig",
+        "amen.not.1": "Tv",
+        "amen.not.2": "Wasmachine & droogkast (wasserette beneden)",
+        "amen.not.3": "Airco",
+        "amen.not.4": "Beddengoed & handdoeken (zelf meebrengen)",
         "faq.kicker": "Vragen",
         "faq.title": "Goed om te <em>weten</em> voor je boekt.",
         "faq.q1": "Is het echt ski-in/ski-out?",
@@ -1109,6 +1250,36 @@ const faqSchema = {
         "reviews.communication": "Communication", "reviews.accuracy": "Exactitude",
         "reviews.cleanliness": "Propreté", "reviews.value": "Rapport qualité-prix",
         "final.title": "Prêt pour la <em>montagne</em> ?",
+        "amen.kicker": "Équipements",
+        "amen.title": "Tout ce qu'il vous <em>faut</em>.",
+        "amen.kitchen": "Cuisine",
+        "amen.kitchen.1": "Cuisine entièrement équipée",
+        "amen.kitchen.2": "Four & micro-ondes",
+        "amen.kitchen.3": "Réfrigérateur",
+        "amen.kitchen.4": "Cafetière & grille-pain",
+        "amen.kitchen.5": "Casseroles, poêles, huile, sel & poivre",
+        "amen.kitchen.6": "Vaisselle & couverts",
+        "amen.kitchen.7": "Set à raclette & fondue",
+        "amen.comfort": "Confort",
+        "amen.comfort.1": "Baignoire & eau chaude",
+        "amen.comfort.2": "Chauffage",
+        "amen.comfort.3": "Wi-Fi",
+        "amen.comfort.4": "Jeux de société",
+        "amen.comfort.5": "Détecteur de fumée",
+        "amen.outside": "Extérieur & immeuble",
+        "amen.outside.1": "Skis aux pieds",
+        "amen.outside.2": "Terrasse plein sud",
+        "amen.outside.3": "Parking gratuit sur place",
+        "amen.outside.4": "Ascenseur",
+        "amen.outside.5": "Local à skis au sous-sol",
+        "amen.outside.6": "Aire de jeux extérieure",
+        "amen.outside.7": "Laverie dans l'immeuble",
+        "amen.outside.8": "Arrivée autonome avec boîte à clés",
+        "amen.not": "Non disponible",
+        "amen.not.1": "TV",
+        "amen.not.2": "Lave-linge & sèche-linge (laverie en bas)",
+        "amen.not.3": "Climatisation",
+        "amen.not.4": "Linge de lit & serviettes (à apporter)",
         "faq.kicker": "Questions",
         "faq.title": "Bon à <em>savoir</em> avant de réserver.",
         "faq.q1": "Est-ce vraiment skis aux pieds ?",
