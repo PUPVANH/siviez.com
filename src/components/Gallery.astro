@@ -1,0 +1,167 @@
+---
+// Gallery — "Siviez in pictures": a row of photos you slide sideways (drag, swipe,
+// or the arrows), without a visible scrollbar. Click a photo to see it large.
+// Photos live in public/photos/gallery/: <name>.jpg (large) and <name>-small.jpg (in the row).
+// To add a photo: put both files there and add a line below. tall: true = portrait photo.
+const photos = [
+  { file: 'lac-de-cleuson-dam-clouds',          place: 'Lac de Cleuson', alt: 'The turquoise Lac de Cleuson and its dam under low clouds, above Siviez' },
+  { file: 'chapelle-saint-barthelemy-autumn',   place: 'Chapelle Saint-Barthélémy', tall: true, alt: 'The small white Chapelle Saint-Barthélémy on a hill in autumn colours' },
+  { file: 'printse-valley-cleuson-dam-evening', place: 'Vallon de la Printse', alt: 'The Printse valley and the Cleuson dam in evening light, seen from above Siviez' },
+  { file: 'lac-de-cleuson-through-pines',       place: 'Lac de Cleuson', tall: true, alt: 'Lac de Cleuson and the mountains seen between pine trees' },
+  { file: 'siviez-morning-light-mountains',     place: 'Siviez', alt: 'First morning light on the mountains above Siviez' },
+  { file: 'siviez-dog-meadow',                  place: 'Siviez', tall: true, alt: 'A dog in the meadow above Siviez, with clouds over the mountains' },
+  { file: 'siviez-village-ski-school-summer',   place: 'Siviez', alt: 'The village of Siviez in summer, with the ski school and cows on the slope behind' },
+  { file: 'siviez-village-from-above',          place: 'Siviez', alt: 'Siviez seen from above: apartment buildings, the lift station and the parking' },
+  { file: 'siviez-valley-from-above-haze',      place: 'Siviez', alt: 'The apartment buildings of Siviez in the valley, seen from the slope above' },
+  { file: 'siviez-chalet-village-entrance',     place: 'Siviez', alt: 'A large chalet with wooden balconies at the entrance of Siviez' },
+];
+---
+<section class="gal">
+  <div class="gal-head">
+    <div class="kicker" data-i18n="strip.kicker">Summer &amp; autumn</div>
+    <h2>Siviez <em data-i18n="strip.title.em">in pictures</em>.</h2>
+    <p class="gal-credit"><span data-i18n="gal.photos">Photos</span>: <a href="https://pupvanh.com/jpg" target="_blank" rel="noopener">PUPVANH</a></p>
+  </div>
+  <div class="gal-wrap">
+    <div class="gal-row">
+      {photos.map((p) => (
+        <button type="button" class:list={['gal-item', p.tall && 'gal-tall']} data-full={`/photos/gallery/${p.file}.jpg`} data-place={p.place}>
+          <img src={`/photos/gallery/${p.file}-small.jpg`} alt={p.alt} loading="lazy" draggable="false" />
+        </button>
+      ))}
+    </div>
+    <button type="button" class="gal-arrow gal-left" aria-label="Previous photos">‹</button>
+    <button type="button" class="gal-arrow gal-right" aria-label="Next photos">›</button>
+  </div>
+
+  <!-- vergrote foto (lightbox) -->
+  <div class="gal-box" hidden>
+    <button type="button" class="gal-close" aria-label="Close">×</button>
+    <button type="button" class="gal-prev" aria-label="Previous photo">‹</button>
+    <figure><img alt="" /><figcaption></figcaption></figure>
+    <button type="button" class="gal-next" aria-label="Next photo">›</button>
+  </div>
+</section>
+
+<style is:global>
+  .gal { background: #0F2622; padding: 100px 0 90px; color: #F4F0E8; border-top: 1px solid rgba(200,163,95,0.15); overflow: hidden; }
+  .gal-head { max-width: 1200px; margin: 0 auto 40px; padding: 0 24px; text-align: center; }
+  .gal h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(48px, 6vw, 84px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 24px; }
+  .gal h2 em { font-style: italic; color: #C8A35F; }
+  .gal .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #C8A35F; margin-bottom: 16px; }
+  .gal-credit { margin: -8px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(244,240,232,0.55); }
+  .gal-credit a { color: #C8A35F; text-decoration: none; }
+
+  /* the row: scrolls sideways, scrollbar hidden, soft fade at both edges */
+  .gal-wrap { position: relative; }
+  .gal-row {
+    display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+    padding: 4px max(24px, calc((100vw - 1200px) / 2)); scroll-snap-type: x proximity;
+    scrollbar-width: none; cursor: grab; user-select: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+  .gal-row::-webkit-scrollbar { display: none; }
+  .gal-row.dragging { cursor: grabbing; scroll-snap-type: none; }
+  .gal-item { flex: none; height: 440px; aspect-ratio: 3 / 2; padding: 0; border: 0; border-radius: 6px; overflow: hidden; cursor: zoom-in; background: #1E3A34; scroll-snap-align: center; }
+  .gal-row.dragging .gal-item { cursor: grabbing; }
+  .gal-tall { aspect-ratio: 2 / 3; }
+  .gal-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s ease; pointer-events: none; }
+  .gal-item:hover img { transform: scale(1.04); }
+  .gal-item:focus-visible { outline: 2px solid #C8A35F; outline-offset: 3px; }
+
+  /* round arrows, only visible when you hover the row (desktop) */
+  .gal-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%;
+    border: 1px solid rgba(244,240,232,0.35); background: rgba(15,38,34,0.6); color: #F4F0E8; font-size: 28px; line-height: 1;
+    cursor: pointer; opacity: 0; transition: opacity 0.3s, background 0.2s; backdrop-filter: blur(6px);
+  }
+  .gal-left { left: max(16px, calc((100vw - 1200px) / 2 - 26px)); }
+  .gal-right { right: max(16px, calc((100vw - 1200px) / 2 - 26px)); }
+  .gal-wrap:hover .gal-arrow, .gal-arrow:focus-visible { opacity: 1; }
+  .gal-arrow:hover { background: #E85D2F; border-color: #E85D2F; }
+  .gal-arrow[disabled] { opacity: 0 !important; pointer-events: none; }
+  @media (max-width: 700px) {
+    .gal { padding: 70px 0 60px; }
+    .gal-row { gap: 10px; padding: 4px 20px; }
+    .gal-item { height: 300px; }
+    .gal-arrow { display: none; }
+  }
+  @media (hover: none) { .gal-arrow { display: none; } }
+
+  /* lightbox */
+  .gal-box { position: fixed; inset: 0; z-index: 200; background: rgba(8, 20, 18, 0.95); display: flex; align-items: center; justify-content: center; }
+  .gal-box[hidden] { display: none; }
+  .gal-box figure { margin: 0; max-width: 92vw; max-height: 88vh; display: flex; flex-direction: column; align-items: center; }
+  .gal-box img { max-width: 92vw; max-height: 82vh; object-fit: contain; border-radius: 4px; }
+  .gal-box figcaption { margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(244,240,232,0.7); }
+  .gal-box > button { position: absolute; background: none; border: 0; color: #F4F0E8; cursor: pointer; font-size: 44px; line-height: 1; padding: 12px 18px; opacity: 0.75; }
+  .gal-box > button:hover { opacity: 1; color: #C8A35F; }
+  .gal-close { top: 10px; right: 12px; }
+  .gal-prev { left: 8px; top: 50%; transform: translateY(-50%); }
+  .gal-next { right: 8px; top: 50%; transform: translateY(-50%); }
+  @media (max-width: 700px) { .gal-prev, .gal-next { top: auto; bottom: 14px; transform: none; } }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('.gal:not([data-ready])').forEach(function (gal) {
+    gal.setAttribute('data-ready', '');
+    var row = gal.querySelector('.gal-row');
+    var items = Array.prototype.slice.call(gal.querySelectorAll('.gal-item'));
+    var left = gal.querySelector('.gal-left'), right = gal.querySelector('.gal-right');
+
+    // arrows: slide about one screen width; hide an arrow at the start or end
+    function step(dir) { row.scrollBy({ left: dir * row.clientWidth * 0.7, behavior: 'smooth' }); }
+    left.addEventListener('click', function () { step(-1); });
+    right.addEventListener('click', function () { step(1); });
+    function arrows() {
+      left.disabled = row.scrollLeft < 10;
+      right.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 10;
+    }
+    row.addEventListener('scroll', arrows, { passive: true }); arrows();
+
+    // drag with the mouse (on a phone you just swipe)
+    var down = false, moved = false, x0 = 0, s0 = 0;
+    row.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      down = true; moved = false; x0 = e.clientX; s0 = row.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - x0;
+      if (Math.abs(dx) > 5) { moved = true; row.classList.add('dragging'); }
+      if (moved) row.scrollLeft = s0 - dx;
+    });
+    window.addEventListener('pointerup', function () { down = false; row.classList.remove('dragging'); });
+
+    // lightbox
+    var box = gal.querySelector('.gal-box'), img = box.querySelector('img'), cap = box.querySelector('figcaption');
+    var now = 0;
+    function show(i) {
+      now = (i + items.length) % items.length;
+      var it = items[now];
+      img.src = it.dataset.full; img.alt = it.querySelector('img').alt; cap.textContent = it.dataset.place;
+    }
+    function open(i) { show(i); box.hidden = false; document.body.style.overflow = 'hidden'; box.querySelector('.gal-close').focus(); }
+    function close() { box.hidden = true; document.body.style.overflow = ''; items[now].focus({ preventScroll: true }); }
+    items.forEach(function (it, i) {
+      it.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; return; } open(i); });
+    });
+    box.querySelector('.gal-close').addEventListener('click', close);
+    box.querySelector('.gal-prev').addEventListener('click', function () { show(now - 1); });
+    box.querySelector('.gal-next').addEventListener('click', function () { show(now + 1); });
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(now - 1);
+      if (e.key === 'ArrowRight') show(now + 1);
+    });
+    var t0 = null;
+    box.addEventListener('touchstart', function (e) { t0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (t0 === null) return; var dx = e.changedTouches[0].clientX - t0; t0 = null;
+      if (Math.abs(dx) > 50) show(now + (dx < 0 ? 1 : -1));
+    });
+  });
+</script>
