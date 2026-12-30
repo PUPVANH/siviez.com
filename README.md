@@ -127,19 +127,32 @@ pages as they get built.
 
 ## Languages
 
-The site is written in English and switches to Dutch/French **client-side**
-(a language toggle in the nav, stored in `localStorage` under `siviez-lang`).
-Text that should translate carries a `data-i18n="key"` attribute; the
-translation dictionaries live in a `<script>` block at the bottom of each page.
+Every page exists in three languages, each with its own address (good for Google):
 
-The switching logic exists **once**, in `SiviezNav.astro`. Each page ends its
-script with `siviezLanguage(translations);` (the apartment page uses
-`{ html: true }` so translations may contain `<em>`). First visit: browser
-language if it is NL/EN/FR, otherwise English.
+| Language | Address              |
+| -------- | -------------------- |
+| English  | `siviez.com/ski`     |
+| Dutch    | `siviez.com/nl/ski`  |
+| French   | `siviez.com/fr/ski`  |
 
-> Note: this is client-side only. Search engines index the English (default)
-> content. Per-language URLs (`/en/`, `/fr/`, `/nl/`) with `hreflang` are a
-> future improvement, not yet implemented.
+**Where the texts live:** English is written in the page itself. The Dutch and
+French texts are in the `translations` block at the bottom of each page in
+`src/pages/` (each text has a key, e.g. `data-i18n="hero.kicker"`). Change a
+text there in all three languages.
+
+**How the NL/FR pages are made:** after `astro build`, the script
+`scripts/build-languages.mjs` copies each English page to `/nl/...` and `/fr/...`
+and fills in the translations. Titles and descriptions for Google (NL/FR) are in
+`src/data/page-meta.json`. Every page tells Google about its other versions with
+`hreflang` links (in `Layout.astro`), and the sitemap lists all 15 addresses.
+
+**Language buttons:** NL/EN/FR in the nav go to the same page in the other
+language. The choice is remembered (`localStorage`, key `siviez-lang`); a first
+visitor with a Dutch or French browser is sent to that version automatically.
+The shared code is in `SiviezNav.astro`.
+
+**New page?** Add it to `src/data/page-meta.json` and to the `pages` list in
+`astro.config.mjs` (for the sitemap).
 
 ---
 

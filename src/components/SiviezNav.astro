@@ -145,8 +145,8 @@ const airbnb = 'https://www.airbnb.com/rooms/10012437?utm_source=siviez.com&utm_
   // Elke pagina heeft onderaan haar eigen vertalingen en roept dan aan:
   //   siviezLanguage(translations)                 -> vult teksten in als gewone tekst
   //   siviezLanguage(translations, { html: true }) -> laat ook <em> e.d. toe (appartement)
-  // De gekozen taal wordt onthouden (localStorage). Eerste bezoek: taal van de browser,
-  // anders Engels.
+  // NL en FR hebben eigen adressen (/nl/..., /fr/...), gemaakt door scripts/build-languages.mjs.
+  // Een gekozen taal wordt onthouden (localStorage); bij een eerste bezoek telt de taal van de browser.
   window.siviezLanguage = function (translations, options) {
     var useHtml = options && options.html;
     // Teksten van de boek-knoppen (menu + zwevend), voor elke pagina dezelfde
@@ -170,11 +170,31 @@ const airbnb = 'https://www.airbnb.com/rooms/10012437?utm_source=siviez.com&utm_
         el.textContent = navText[lang][el.getAttribute('data-nav-i18n')];
       });
       buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lang); });
-      try { localStorage.setItem('siviez-lang', lang); } catch (e) {}
     }
 
+    // Pages with their own NL/FR address (/nl/..., /fr/...): the language is fixed by the
+    // address, and a language button takes you to the other version of the same page.
+    var pageLang = document.documentElement.getAttribute('data-page-lang');
+    if (pageLang) {
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var lang = b.dataset.lang;
+          try { localStorage.setItem('siviez-lang', lang); } catch (e) {}
+          if (lang === pageLang) return;
+          var link = document.querySelector('link[hreflang="' + lang + '"]');
+          if (link) location.href = new URL(link.href).pathname + location.hash;
+        });
+      });
+      setLang(pageLang);
+      return;
+    }
+
+    // Pages without language versions (404): switch the text in the browser.
     buttons.forEach(function (b) {
-      b.addEventListener('click', function () { setLang(b.dataset.lang); });
+      b.addEventListener('click', function () {
+        setLang(b.dataset.lang);
+        try { localStorage.setItem('siviez-lang', b.dataset.lang); } catch (e) {}
+      });
     });
 
     var start = 'en';

@@ -1,0 +1,53 @@
+{
+  "_uitleg": "Titel en beschrijving (wat Google toont) van de NL- en FR-versie van elke pagina. De Engelse staan in de pagina zelf (pageTitle / pageDescription).",
+  "/": {
+    "nl": {
+      "title": "Siviez, Zwitserland · Lokale gids voor het dorp in de 4 Vallées",
+      "description": "Je lokale gids voor Siviez (1730m) in Wallis, Zwitserland — de rustige toegang tot de 4 Vallées. Wandelingen, bisses van Nendaz, ski-in/ski-out en Rosablanche C34, een appartement voor 7."
+    },
+    "fr": {
+      "title": "Siviez, Suisse · Guide local du village des 4 Vallées",
+      "description": "Votre guide local de Siviez (1730m) en Valais, Suisse — la porte d'entrée tranquille des 4 Vallées. Randonnées, bisses de Nendaz, skis aux pieds et Rosablanche C34, un appartement pour 7."
+    }
+  },
+  "/hike/": {
+    "nl": {
+      "title": "Wandelen in Siviez · Lus Siviez–Cleuson–Grand Désert & meer routes",
+      "description": "De Grand Lac-lus vanuit Siviez: Combatseline, Lac de Cleuson, Refuge Saint-Laurent en Lac du Grand Désert — 21 km, 1204 m, met vijf kortere varianten. Plus vier andere wandelingen vanuit Siviez."
+    },
+    "fr": {
+      "title": "Randonnée à Siviez · Boucle Siviez–Cleuson–Grand Désert & autres sentiers",
+      "description": "La boucle du Grand Lac depuis Siviez : Combatseline, Lac de Cleuson, Refuge Saint-Laurent et Lac du Grand Désert — 21 km, 1204 m, avec cinq variantes plus courtes. Et quatre autres randonnées depuis Siviez."
+    }
+  },
+  "/ski/": {
+    "nl": {
+      "title": "Skiën in Siviez · 4 Vallées ski-in/ski-out · 410 km pistes",
+      "description": "Ski-in/ski-out vanuit Rosablanche C34 in Siviez — toegang tot de 4 Vallées (410 km pistes, Mont Fort 3330m). Drie liften aan de deur, skischool ESS Nendaz en alles voor een winterweek."
+    },
+    "fr": {
+      "title": "Ski à Siviez · 4 Vallées skis aux pieds · 410 km de pistes",
+      "description": "Skis aux pieds depuis Rosablanche C34 à Siviez — porte d'entrée des 4 Vallées (410 km de pistes, Mont Fort 3330m). Trois remontées devant la porte, l'école ESS Nendaz et tout pour une semaine d'hiver."
+    }
+  },
+  "/discover/village/": {
+    "nl": {
+      "title": "Het dorp Siviez · Lokale gids voor het gehucht in de 4 Vallées",
+      "description": "Ontdek Siviez (1730m) bovenaan het dal van Nendaz — het turquoise Lac de Cleuson en zijn stuwdam, de historische Chapelle Saint-Barthélémy, de Printse en hoe je er geraakt. Een lokale gids."
+    },
+    "fr": {
+      "title": "Le village de Siviez · Guide local du hameau des 4 Vallées",
+      "description": "Découvrez Siviez (1730m) au fond du val de Nendaz — le Lac de Cleuson turquoise et son barrage, la chapelle Saint-Barthélémy, la Printse et comment s'y rendre. Un guide local."
+    }
+  },
+  "/appartement/": {
+    "nl": {
+      "title": "Rosablanche C34 · Ski-in/ski-out appartement Siviez · Nendaz 4 Vallées",
+      "description": "Ruim ski-in/ski-out appartement voor 7 personen in Siviez (Nendaz), in het hart van het skigebied 4 Vallées (410 km pistes). Terras op het zuiden, gratis parking. Boek via Airbnb."
+    },
+    "fr": {
+      "title": "Rosablanche C34 · Appartement skis aux pieds Siviez · Nendaz 4 Vallées",
+      "description": "Grand appartement skis aux pieds pour 7 personnes à Siviez (Nendaz), au cœur du domaine des 4 Vallées (410 km de pistes). Terrasse plein sud, parking gratuit. Réservez sur Airbnb."
+    }
+  }
+}

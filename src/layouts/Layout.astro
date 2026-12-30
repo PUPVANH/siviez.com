@@ -8,25 +8,59 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  multilingual?: boolean; // false = page has no /nl/ and /fr/ version (e.g. the 404 page)
 }
 
 const {
   title = 'Siviez · The gateway to the 4 Vallées · Swiss Alps',
   description = 'Discover Siviez — hidden alpine hamlet at 1730m in Valais, Switzerland. Gateway to the 4 Vallées ski area (410 km slopes), 8 bisses de Nendaz, and Lac de Cleuson. Home to Rosablanche C34, a ski-in apartment for 7.',
   ogImage = 'https://siviez.com/photos/hero/cleuson-hero.jpg',
+  multilingual = true,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+
+// Language versions of this page (hreflang). English = the normal address,
+// Dutch = /nl/..., French = /fr/... The NL/FR copies are made after the build
+// by scripts/build-languages.mjs.
+const alternates = multilingual ? {
+  en: canonicalURL,
+  nl: new URL('/nl' + Astro.url.pathname, Astro.site).toString(),
+  fr: new URL('/fr' + Astro.url.pathname, Astro.site).toString(),
+} : null;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page-lang={multilingual ? 'en' : undefined}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalURL} />
+  {alternates && (
+    <>
+      <link rel="alternate" hreflang="en" href={alternates.en} />
+      <link rel="alternate" hreflang="nl" href={alternates.nl} />
+      <link rel="alternate" hreflang="fr" href={alternates.fr} />
+      <link rel="alternate" hreflang="x-default" href={alternates.en} />
+      {/* A visitor who chose NL/FR before, or whose browser is NL/FR, goes straight to that version */}
+      <script is:inline>
+        (function () {
+          var page = document.documentElement.getAttribute('data-page-lang');
+          if (page !== 'en') return;
+          try {
+            var stored = localStorage.getItem('siviez-lang');
+            var browser = (navigator.language || '').slice(0, 2);
+            var lang = stored || ((browser === 'nl' || browser === 'fr') ? browser : 'en');
+            if (lang === 'en') return;
+            var link = document.querySelector('link[hreflang="' + lang + '"]');
+            if (link) location.replace(new URL(link.href).pathname + location.search + location.hash);
+          } catch (e) {}
+        })();
+      </script>
+    </>
+  )}
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />

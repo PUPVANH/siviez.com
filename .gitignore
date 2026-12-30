@@ -28,3 +28,4 @@ pnpm-debug.log*
 
 # Astro generated types
 .astro/
+src/env.d.ts
