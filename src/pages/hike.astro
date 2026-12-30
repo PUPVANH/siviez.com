@@ -6,6 +6,7 @@ import '../styles/global.css';
 import Layout from '../layouts/Layout.astro';
 import SiviezNav from '../components/SiviezNav.astro';
 import PhotoCredit from '../components/PhotoCredit.astro';
+import MapEmbed from '../components/MapEmbed.astro';
 
 const pageTitle = 'Hiking Siviez · Siviez–Cleuson–Grand Désert loop & more trails';
 const pageDescription = 'The Grand Lac loop from Siviez: Combatseline, Lac de Cleuson, Refuge Saint-Laurent and Lac du Grand Désert — 21 km, 1204 m, with five shorter variants. Plus four more trails from Siviez.';
@@ -266,6 +267,9 @@ const schema = {
       </div>
     </section>
 
+    <!-- 3D-KAART (start in de zomer): zie src/components/MapEmbed.astro -->
+    <MapEmbed season="zomer" track="map_open_hike" kicker="3D map" title="All walks on the" titleEm="map" lede="The Grand Lac loop and the other walks from Siviez in 3D. Choose a walk to see it on the terrain." />
+
     <section class="cta">
       <h2 data-i18n="h.cta.title">Stay at the trailhead</h2>
       <p data-i18n="h.cta.body">Every one of these walks starts a few minutes from Rosablanche C34 — dry your boots, rest your legs, and go again tomorrow.</p>
@@ -445,6 +449,12 @@ const schema = {
 
   const translations = {
     en: {
+      "map.kicker": "3D map",
+      "map.title": "All walks on the",
+      "map.title.em": "map",
+      "map.lede": "The Grand Lac loop and the other walks from Siviez in 3D. Choose a walk to see it on the terrain.",
+      "map.start": "Explore in 3D",
+      "map.full": "Open full screen ↗",
       "h.kicker": "Hike · Valais · Swiss Alps",
       "h.title.em": "Siviez",
       "h.tag": "Turquoise reservoirs, an old high bisse, and alpine trails straight from the village door.",
@@ -492,6 +502,12 @@ const schema = {
       "h.cta.stay": "See the apartment →", "h.cta.village": "Discover the village"
     },
     nl: {
+      "map.kicker": "3D-kaart",
+      "map.title": "Alle wandelingen op de",
+      "map.title.em": "kaart",
+      "map.lede": "De Grand Lac-lus en de andere wandelingen vanuit Siviez in 3D. Kies een wandeling om ze op het terrein te zien.",
+      "map.start": "Verken in 3D",
+      "map.full": "Open op volledig scherm ↗",
       "h.kicker": "Wandelen · Valais · Zwitserse Alpen",
       "h.title.em": "Siviez",
       "h.tag": "Turquoise stuwmeren, een oude hoge bisse, en alpiene paden recht vanaf de dorpsdeur.",
@@ -539,6 +555,12 @@ const schema = {
       "h.cta.stay": "Bekijk het appartement →", "h.cta.village": "Ontdek het dorp"
     },
     fr: {
+      "map.kicker": "Carte 3D",
+      "map.title": "Toutes les randonnées sur la",
+      "map.title.em": "carte",
+      "map.lede": "La boucle du Grand Lac et les autres randonnées depuis Siviez en 3D. Choisissez une randonnée pour la voir sur le terrain.",
+      "map.start": "Explorer en 3D",
+      "map.full": "Ouvrir en plein écran ↗",
       "h.kicker": "Randonnée · Valais · Alpes Suisses",
       "h.title.em": "Siviez",
       "h.tag": "Réservoirs turquoise, un ancien bisse d'altitude, et des sentiers alpins au pas de la porte du village.",
