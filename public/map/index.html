@@ -828,8 +828,8 @@ kegel.castShadow=true;kegel.frustumCulled=false;scene.add(kegel);
    8b. DE STIJL: kleuren per seizoen, fijne inktlijn, lucht en papierkorrel
    ===================================================================== */
 const STIJL={lijn:.8,sterk:.07,inkt:0x2b3a4c,papier:.28,streek:1, // echte luchtfoto, licht geschilderd
-    winter:{hel:0xd3e2f1,rots:0x74819c,top:0xffffff,meer:0x9cc3d6,oever:0xb9c4d2,boom:0x3a5a48,lucht:[0x0F2622,0x2f4d55]},
-    zomer:{dal:0xc6d079,hel:0x8fae5c,rots:0x918b88,top:0xd4d0cb,meer:0x46abc4,oever:0xcfc4ae,boom:0x49683a,lucht:[0x0F2622,0x2a4a40]}};
+    winter:{hel:0xd3e2f1,rots:0x74819c,top:0xffffff,meer:0x9cc3d6,oever:0xb9c4d2,boom:0x3a5a48,lucht:[0x0F2622,0x16302A]},
+    zomer:{dal:0xc6d079,hel:0x8fae5c,rots:0x918b88,top:0xd4d0cb,meer:0x46abc4,oever:0xcfc4ae,boom:0x49683a,lucht:[0x0F2622,0x16302A]}};
 scene.traverse(o=>{if(o.material==M.aarde)o.receiveShadow=false});
 { // alles wat stilstaat per kleur samenvoegen tot één object: veel lichter voor je gsm
   scene.updateMatrixWorld(true);const los=new Set([kegel,grondMesh,wandelaar,speld,zomerDingen,winterDingen,...liften.flatMap(l=>l.inst?l.inst:l.karren.map(k=>k.g))]),bak=new Map(),weg=[];
