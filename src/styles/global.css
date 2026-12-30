@@ -428,3 +428,12 @@ footer {
   .card { padding: 24px 20px; }
   .card-title { font-size: 22px; }
 }
+
+/* Mobile: room under the footer for the floating "Book on Airbnb" button,
+   and each footer part on its own line */
+@media (max-width: 800px) {
+  /* !important: the pages have their own footer styling that would otherwise win */
+  footer { padding-bottom: 88px !important; line-height: 2 !important; }
+  footer .dot { display: none !important; }
+  footer > span { display: block; }
+}

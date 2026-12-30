@@ -20,6 +20,19 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 
+// Tells Google that siviez.com, the Instagram account and the Airbnb listing belong together
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Siviez",
+  "url": "https://siviez.com/",
+  "logo": "https://siviez.com/logo/siviez-bergen.png",
+  "sameAs": [
+    "https://www.instagram.com/siviez",
+    "https://www.airbnb.com/rooms/10012437"
+  ]
+};
+
 // Language versions of this page (hreflang). English = the normal address,
 // Dutch = /nl/..., French = /fr/... The NL/FR copies are made after the build
 // by scripts/build-languages.mjs.
@@ -38,6 +51,7 @@ const alternates = multilingual ? {
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalURL} />
+  <script type="application/ld+json" set:html={JSON.stringify(organization)} />
   {alternates && (
     <>
       <link rel="alternate" hreflang="en" href={alternates.en} />
