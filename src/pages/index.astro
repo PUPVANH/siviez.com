@@ -4,6 +4,7 @@ import '../styles/global.css';
 import Layout from '../layouts/Layout.astro';
 import SiviezNav from '../components/SiviezNav.astro';
 import PhotoCredit from '../components/PhotoCredit.astro';
+import Gallery from '../components/Gallery.astro';
 
 // SEO — keyword-rich title + description for the homepage
 const pageTitle = 'Siviez, Switzerland · Local guide to the 4 Vallées village';
@@ -136,35 +137,8 @@ const schema = {
     </div>
   </section>
 
-  <!-- FOTOSTROOK: SIVIEZ IN BEELD (op mobiel: swipen) -->
-  <section class="strip">
-    <div class="strip-head">
-      <div class="kicker" data-i18n="strip.kicker">Summer &amp; autumn</div>
-      <h2>Siviez <em data-i18n="strip.title.em">in pictures</em>.</h2>
-    </div>
-    <div class="strip-row">
-        <figure class="strip-item">
-          <img src="/photos/village/siviez-printse-valley-cleuson-dam-evening.jpg" alt="The Printse valley and the Cleuson dam in evening light, seen from above Siviez" width="1400" height="933" loading="lazy" />
-          <PhotoCredit place="Barrage de Cleuson" />
-        </figure>
-        <figure class="strip-item">
-          <img src="/photos/village/siviez-morning-light-mountains.jpg" alt="First morning light on the mountains above Siviez, Nendaz" width="1400" height="933" loading="lazy" />
-          <PhotoCredit place="Siviez" />
-        </figure>
-        <figure class="strip-item">
-          <img src="/photos/village/siviez-village-ski-school-summer.jpg" alt="The village of Siviez in summer, with the ski school and cows on the slope behind" width="1400" height="933" loading="lazy" />
-          <PhotoCredit place="Siviez" />
-        </figure>
-        <figure class="strip-item">
-          <img src="/photos/village/siviez-village-dog-meadow.jpg" alt="A dog in the meadow above Siviez, with the village and clouds over the mountains" width="1000" height="1500" loading="lazy" />
-          <PhotoCredit place="Siviez" />
-        </figure>
-        <figure class="strip-item">
-          <img src="/photos/village/siviez-village-from-above-lifts.jpg" alt="Siviez seen from above: apartment buildings, the lift station and the parking" width="1400" height="933" loading="lazy" />
-          <PhotoCredit place="Siviez" />
-        </figure>
-    </div>
-  </section>
+  <!-- SIVIEZ IN BEELD: fotomozaïek, klik = groot. Foto's en volgorde: src/components/Gallery.astro -->
+  <Gallery />
 
   <!-- WAAR LIGT SIVIEZ: brede foto van het dal -->
   <section class="valley">
@@ -438,17 +412,6 @@ const schema = {
   .insta-icon { color: #E85D2F; font-size: 16px; }
   .insta-arrow { color: #C8A35F; font-size: 14px; }
 
-  /* FOTOSTROOK */
-  .strip { background: #0F2622; padding: 100px 0 90px; color: #F4F0E8; border-top: 1px solid rgba(200, 163, 95, 0.15); }
-  .strip-head { max-width: 1200px; margin: 0 auto 40px; padding: 0 24px; text-align: center; }
-  .strip-row {
-    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
-    padding: 0 24px 12px; scrollbar-width: thin; scrollbar-color: rgba(200,163,95,0.4) transparent;
-  }
-  .strip-item { position: relative; flex: none; height: 420px; margin: 0; scroll-snap-align: center; border-radius: 6px; overflow: hidden; }
-  .strip-item img { height: 100%; width: auto; display: block; }
-  @media (min-width: 1500px) { .strip-row { justify-content: center; } }
-
   /* WAAR LIGT SIVIEZ */
   .valley {
     min-height: 640px; display: flex; align-items: flex-end; padding: 120px 24px 80px; color: #F4F0E8;
@@ -480,9 +443,6 @@ const schema = {
   .mapbox-full { display: inline-block; margin-top: 18px; }
 
   @media (max-width: 700px) {
-    .strip { padding: 70px 0 60px; }
-    .strip-item { height: 300px; width: 82vw; }
-    .strip-item img { width: 100%; object-fit: cover; }
     .mapbox { padding: 70px 16px 30px; }
     .mapbox-frame { aspect-ratio: 4 / 5; }
     .valley { min-height: 560px; padding: 80px 20px 56px;
@@ -671,6 +631,7 @@ const schema = {
       "map.start": "Verken in 3D",
       "map.full": "Open op volledig scherm ↗",
       "strip.kicker": "Zomer & herfst",
+      "gal.photos": "Foto's",
       "strip.title.em": "in beeld",
       "valley.kicker": "Waar ligt Siviez?",
       "valley.title": "Helemaal achteraan in het",
@@ -723,6 +684,7 @@ const schema = {
       "map.start": "Explore in 3D",
       "map.full": "Open full screen ↗",
       "strip.kicker": "Summer & autumn",
+      "gal.photos": "Photos",
       "strip.title.em": "in pictures",
       "valley.kicker": "Where is Siviez?",
       "valley.title": "At the end of the",
@@ -775,6 +737,7 @@ const schema = {
       "map.start": "Explorer en 3D",
       "map.full": "Ouvrir en plein écran ↗",
       "strip.kicker": "Été & automne",
+      "gal.photos": "Photos",
       "strip.title.em": "en images",
       "valley.kicker": "Où se trouve Siviez ?",
       "valley.title": "Tout au fond de la",
