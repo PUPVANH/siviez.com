@@ -5,6 +5,7 @@
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import SiviezNav from '../../components/SiviezNav.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
 
 const pageTitle = 'The village of Siviez · A local guide to the 4 Vallées hamlet';
 const pageDescription = 'Discover Siviez (1730m) at the head of the Nendaz valley — the turquoise Lac de Cleuson and its dam, the historic Chapelle Saint-Barthélémy, the Printse river, and how to get there. A local guide.';
@@ -33,6 +34,7 @@ const schema = {
       <div class="kicker" data-i18n="v.kicker">Discover · Valais · 1730m</div>
       <h1>The <em data-i18n="v.title.em">village</em></h1>
       <p class="hero-tag" data-i18n="v.tag">Where the road stops and the mountains begin.</p>
+      <PhotoCredit place="Lac de Cleuson" variant="line" />
     </div>
   </section>
 
@@ -78,6 +80,7 @@ const schema = {
       </div>
       <div class="feature-img">
         <img src="/photos/village/lac-de-cleuson-dam-view.jpg" alt="Turquoise Lac de Cleuson and its dam wall above Siviez, Valais" loading="lazy" />
+        <PhotoCredit place="Lac de Cleuson" />
       </div>
     </section>
 
@@ -105,6 +108,7 @@ const schema = {
       </div>
       <div class="feature-img">
         <img src="/photos/village/chapelle-saint-barthelemy-nendaz.jpg" alt="The white Chapelle Saint-Barthélémy, oldest chapel in Nendaz, near the Cleuson dam" loading="lazy" />
+        <PhotoCredit place="Chapelle Saint-Barthélémy" />
       </div>
     </section>
 
@@ -131,6 +135,7 @@ const schema = {
       </div>
       <div class="feature-img">
         <img src="/photos/village/cows-lac-de-cleuson-pasture.jpg" alt="Cows grazing freely on the alpine pasture beside Lac de Cleuson in summer" loading="lazy" />
+        <PhotoCredit place="Lac de Cleuson" />
       </div>
     </section>
 

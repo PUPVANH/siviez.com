@@ -3,6 +3,7 @@
 import '../styles/global.css';
 import Layout from '../layouts/Layout.astro';
 import SiviezNav from '../components/SiviezNav.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
 
 // SEO — keyword-rich title + description for the homepage
 const pageTitle = 'Siviez, Switzerland · Local guide to the 4 Vallées village';
@@ -130,6 +131,8 @@ const schema = {
         <span data-i18n="insta.cta">Follow @siviez on Instagram</span>
         <span class="insta-arrow">↗</span>
       </a>
+
+      <PhotoCredit place="Lac de Cleuson" variant="line" />
     </div>
   </section>
 

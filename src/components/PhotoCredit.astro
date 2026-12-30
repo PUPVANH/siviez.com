@@ -1,0 +1,30 @@
+---
+// PhotoCredit — "Place · Photo: PUPVANH" under or on a photo (same style as nz.pupvanh.com).
+// Use:  <PhotoCredit place="Lac de Cleuson" />                  -> small box on the photo (bottom right)
+//       <PhotoCredit place="Lac de Cleuson" variant="line" />   -> text line (for heroes)
+// For an Unsplash photo: <PhotoCredit place="…" by="Name" link="https://unsplash.com/photos/…" />
+interface Props { place?: string; by?: string; link?: string; variant?: 'overlay' | 'line' }
+const {
+  place,
+  by = 'PUPVANH',
+  link = 'https://pupvanh.com/jpg',
+  variant = 'overlay',
+} = Astro.props;
+const onUnsplash = link.includes('unsplash.com');
+---
+<span class:list={['photo-credit', `photo-credit-${variant}`]}>{place && <>{place} · </>}Photo: <a href={link} target="_blank" rel="noopener">{by}</a>{onUnsplash && ' on Unsplash'}</span>
+
+<style is:global>
+  .photo-credit {
+    font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 300; font-style: normal;
+    letter-spacing: 0; text-transform: none; line-height: 1.4;
+  }
+  .photo-credit a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+  .photo-credit-overlay {
+    position: absolute; right: 12px; bottom: 12px; z-index: 2;
+    padding: 5px 10px; border-radius: 2px;
+    background: rgba(15, 38, 34, 0.65); color: #ECE7DC;
+  }
+  .photo-credit-line { display: block; margin-top: 28px; color: rgba(244, 240, 232, 0.65); }
+  .feature-img { position: relative; }
+</style>

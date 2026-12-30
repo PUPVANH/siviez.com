@@ -5,6 +5,7 @@
 import '../styles/global.css';
 import Layout from '../layouts/Layout.astro';
 import SiviezNav from '../components/SiviezNav.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
 
 const pageTitle = 'Hiking Siviez · Siviez–Cleuson–Grand Désert loop & more trails';
 const pageDescription = 'The Grand Lac loop from Siviez: Combatseline, Lac de Cleuson, Refuge Saint-Laurent and Lac du Grand Désert — 21 km, 1204 m, with five shorter variants. Plus four more trails from Siviez.';
@@ -27,6 +28,7 @@ const schema = {
       <div class="kicker" data-i18n="h.kicker">Hike · Valais · Swiss Alps</div>
       <h1>Hike <em data-i18n="h.title.em">Siviez</em></h1>
       <p class="hero-tag" data-i18n="h.tag">Turquoise reservoirs, an old high bisse, and alpine trails straight from the village door.</p>
+      <PhotoCredit place="Vallon de la Printse" variant="line" />
     </div>
   </section>
 
@@ -156,6 +158,7 @@ const schema = {
       </div>
       <div class="feature-img">
         <img src="/photos/hike/trail-combatseline-lac-de-cleuson-stream.jpg" alt="Mountain stream along the Combatseline to Lac de Cleuson hiking trail, Siviez" loading="lazy" />
+        <PhotoCredit place="Combatseline – Lac de Cleuson" />
       </div>
     </section>
 
@@ -175,6 +178,7 @@ const schema = {
       </div>
       <div class="feature-img">
         <img src="/photos/hike/printse-bridge-towards-refuge-saint-laurent.jpg" alt="Dry-stone bridge over the Printse river beyond Lac de Cleuson, towards Refuge de Saint-Laurent" loading="lazy" />
+        <PhotoCredit place="La Printse" />
       </div>
     </section>
 

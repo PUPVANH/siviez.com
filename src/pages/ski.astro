@@ -4,6 +4,7 @@
 import '../styles/global.css';
 import Layout from '../layouts/Layout.astro';
 import SiviezNav from '../components/SiviezNav.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
 
 const pageTitle = 'Skiing in Siviez · 4 Vallées ski-in/ski-out · 410 km of pistes';
 const pageDescription = 'Ski-in/ski-out from Rosablanche C34 in Siviez — gateway to the 4 Vallées (410 km of pistes, Mont Fort 3330m). Three lifts from the door, the ESS Nendaz ski school, and everything for a winter week.';
@@ -28,6 +29,7 @@ const schema = {
       <div class="kicker" data-i18n="s.kicker">Winter · Valais · 4 Vallées</div>
       <h1>Ski <em data-i18n="s.title.em">Siviez</em></h1>
       <p class="hero-tag" data-i18n="s.tag">Ski-in/ski-out into one of the largest ski areas in the world — 410 km of pistes, straight from the door.</p>
+      <PhotoCredit place="Siviez" variant="line" />
     </div>
   </section>
 
@@ -65,6 +67,7 @@ const schema = {
       </div>
       <div class="feature-img">
         <img src="/photos/ski/rosablanche-c34-aerial-summer.jpg" alt="Rosablanche C34 apartment complex at the foot of the slopes in Siviez, with the ski lift" loading="lazy" />
+        <PhotoCredit place="Rosablanche, Siviez" />
       </div>
     </section>
 
