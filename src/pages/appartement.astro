@@ -15,7 +15,7 @@ const schema = {
   "name": "Rosablanche C34 — Ski-in/ski-out apartment in Siviez",
   "description": "Spacious mountain apartment for up to 7 in Siviez, Valais, Switzerland. Ski-in/ski-out access to the 4 Vallées ski area (410 km of pistes).",
   "url": "https://siviez.com/appartement",
-  "identifier": { "@type": "PropertyValue", "propertyID": "Airbnb", "value": "10012437" },
+  "identifier": "airbnb-10012437",
   "image": [
     "https://siviez.com/photos/apartment/rosablanche-c34-balcony-view.jpg",
     "https://siviez.com/photos/apartment/rosablanche-c34-living-room.jpg",
@@ -28,7 +28,7 @@ const schema = {
   "containsPlace": {
     "@type": "Accommodation",
     "additionalType": "EntirePlace",
-    "occupancy": { "@type": "QuantitativeValue", "maxValue": 7 },
+    "occupancy": { "@type": "QuantitativeValue", "value": 7 },
     "numberOfBedrooms": 1,
     "numberOfBathroomsTotal": 2,
     "amenityFeature": [
@@ -45,8 +45,6 @@ const schema = {
       { "@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": false }
     ]
   },
-  "numberOfRooms": 1,
-  "occupancy": { "@type": "QuantitativeValue", "maxValue": 7 },
   "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.81", "reviewCount": 37, "bestRating": "5" },
   "potentialAction": { "@type": "ReserveAction", "target": "https://www.airbnb.com/rooms/10012437", "name": "Book on Airbnb" }
 };
