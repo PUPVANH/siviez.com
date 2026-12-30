@@ -4,6 +4,7 @@ import '../styles/global.css';
 import Layout from '../layouts/Layout.astro';
 import SiviezNav from '../components/SiviezNav.astro';
 import PhotoCredit from '../components/PhotoCredit.astro';
+import MapEmbed from '../components/MapEmbed.astro';
 
 // SEO — keyword-rich title + description for the homepage
 const pageTitle = 'Siviez, Switzerland · Local guide to the 4 Vallées village';
@@ -177,21 +178,8 @@ const schema = {
     </div>
   </section>
 
-  <!-- 3D-KAART: eerst een foto, de echte kaart (public/map/index.html) laadt pas na een klik -->
-  <section class="mapbox" id="map">
-    <div class="mapbox-inner">
-      <div class="kicker" data-i18n="map.kicker">3D map</div>
-      <h2><span data-i18n="map.title">Explore the</span> <em data-i18n="map.title.em">valley</em>.</h2>
-      <p class="mapbox-lede" data-i18n="map.lede">Lifts, slopes, walks and the village, in winter and summer. Our apartment is the orange pin.</p>
-      <div class="mapbox-frame" id="mapFrame">
-        <button type="button" class="mapbox-start" id="mapStart" data-track="map_open_home">
-          <img src="/photos/village/siviez-3d-map-preview.jpg" alt="3D map of the Siviez valley with the Cleuson dam, Mont-Fort and the ski lifts" width="1200" height="926" loading="lazy" />
-          <span class="mapbox-play" data-i18n="map.start">Explore in 3D</span>
-        </button>
-      </div>
-      <a href="/map/" class="valley-cta mapbox-full" target="_blank" rel="noopener" data-i18n="map.full">Open full screen ↗</a>
-    </div>
-  </section>
+  <!-- 3D-KAART: zie src/components/MapEmbed.astro. Seizoen volgt de datum. -->
+  <MapEmbed season="auto" track="map_open_home" />
 
   <!-- DISCOVER: MEER OVER SIVIEZ -->
   <section id="discover" class="discover">
@@ -462,29 +450,10 @@ const schema = {
   .valley-cta { color: #C8A35F; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
   .valley-cta:hover { color: #F4F0E8; }
 
-  /* 3D-KAART */
-  .mapbox { background: #0F2622; padding: 100px 24px 40px; color: #F4F0E8; text-align: center; }
-  .mapbox-inner { max-width: 1100px; margin: 0 auto; }
-  .mapbox-lede { max-width: 560px; margin: 0 auto 32px; font-size: 17px; line-height: 1.6; color: rgba(244,240,232,0.75); }
-  .mapbox-frame { position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #0F2622; }
-  .mapbox-start { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #0F2622; }
-  .mapbox-start img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
-  .mapbox-start:hover img { transform: scale(1.02); }
-  .mapbox-play {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    background: #E85D2F; color: #FBFAF6; padding: 14px 26px; border-radius: 999px;
-    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
-  }
-  .mapbox-play::before { content: '▶  '; }
-  .mapbox-full { display: inline-block; margin-top: 18px; }
-
   @media (max-width: 700px) {
     .strip { padding: 70px 0 60px; }
     .strip-item { height: 300px; width: 82vw; }
     .strip-item img { width: 100%; object-fit: cover; }
-    .mapbox { padding: 70px 16px 30px; }
-    .mapbox-frame { aspect-ratio: 4 / 5; }
     .valley { min-height: 560px; padding: 80px 20px 56px;
       background: linear-gradient(0deg, rgba(15,38,34,0.92) 0%, rgba(15,38,34,0.65) 55%, rgba(15,38,34,0.45) 100%), url('/photos/village/val-de-nendaz-valley-towards-rhone.jpg') center / cover no-repeat; }
   }
@@ -799,12 +768,4 @@ const schema = {
   // Taalwissel: de gedeelde code staat in src/components/SiviezNav.astro
   siviezLanguage(translations);
 
-  // 3D-kaart: pas laden na een klik (zo blijft de homepage snel, en scrollen werkt gewoon)
-  document.getElementById('mapStart')?.addEventListener('click', function () {
-    if (window.innerWidth < 700) { location.href = '/map/'; return; } // op een gsm: meteen op volledig scherm
-    var f = document.createElement('iframe');
-    f.src = '/map/'; f.title = '3D map of Siviez'; f.allow = 'fullscreen';
-    f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0'; // inline: de pagina-CSS geldt niet voor dingen die later worden toegevoegd
-    var box = document.getElementById('mapFrame'); box.innerHTML = ''; box.appendChild(f);
-  });
 </script>

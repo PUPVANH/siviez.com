@@ -1,0 +1,81 @@
+---
+// MapEmbed — the 3D map (public/map/index.html) as a block on a page.
+// First a still picture; the real map only loads after a click (keeps the page fast).
+// On a phone the click opens the map full screen.
+//   season: 'winter' | 'zomer' | 'auto'  (auto = winter December–April, otherwise summer)
+//   The texts get data-i18n keys "map.kicker", "map.title", "map.title.em", "map.lede",
+//   "map.start" and "map.full": put their NL/FR versions in the page's translations.
+interface Props {
+  season?: 'winter' | 'zomer' | 'auto';
+  kicker?: string; title?: string; titleEm?: string; lede?: string;
+  track?: string; // name for the click statistics
+}
+const {
+  season = 'auto',
+  kicker = '3D map', title = 'Explore the', titleEm = 'valley',
+  lede = 'Lifts, slopes, walks and the village, in winter and summer. Our apartment is the orange pin.',
+  track = 'map_open',
+} = Astro.props;
+const src = season === 'auto' ? '/map/' : `/map/?seizoen=${season}`;
+const still = season === 'zomer' ? 'zomer' : 'winter';
+---
+<section class="mapbox" data-season={season}>
+  <div class="mapbox-inner">
+    <div class="kicker" data-i18n="map.kicker">{kicker}</div>
+    <h2><span data-i18n="map.title">{title}</span> <em data-i18n="map.title.em">{titleEm}</em>.</h2>
+    <p class="mapbox-lede" data-i18n="map.lede">{lede}</p>
+    <div class="mapbox-frame">
+      <button type="button" class="mapbox-start" data-src={src} data-track={track}>
+        <img src={`/photos/village/siviez-3d-map-${still}.jpg`} alt="3D map of the Siviez valley with the Cleuson dam, Mont-Fort and the ski lifts" width="1200" height="926" loading="lazy" />
+        <span class="mapbox-play" data-i18n="map.start">Explore in 3D</span>
+      </button>
+    </div>
+    <a href={src} class="mapbox-full" target="_blank" rel="noopener" data-i18n="map.full">Open full screen ↗</a>
+  </div>
+</section>
+
+<style is:global>
+  .mapbox { background: #0F2622; padding: 100px 24px 40px; color: #F4F0E8; text-align: center; }
+  .mapbox-inner { max-width: 1100px; margin: 0 auto; }
+  .mapbox h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(40px, 5.5vw, 72px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 20px; }
+  .mapbox h2 em { font-style: italic; color: #C8A35F; }
+  .mapbox .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #C8A35F; margin-bottom: 16px; }
+  .mapbox-lede { max-width: 560px; margin: 0 auto 32px; font-size: 17px; line-height: 1.6; color: rgba(244,240,232,0.75); }
+  .mapbox-frame { position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #0F2622; }
+  .mapbox-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .mapbox-start { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #0F2622; }
+  .mapbox-start img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .mapbox-start:hover img { transform: scale(1.02); }
+  .mapbox-play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    background: #E85D2F; color: #FBFAF6; padding: 14px 26px; border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+  }
+  .mapbox-play::before { content: '▶  '; }
+  .mapbox-full { display: inline-block; margin-top: 18px; color: #C8A35F; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+  .mapbox-full:hover { color: #F4F0E8; }
+  @media (max-width: 700px) {
+    .mapbox { padding: 70px 16px 30px; }
+    .mapbox-frame { aspect-ratio: 4 / 5; }
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('.mapbox:not([data-ready])').forEach(function (box) {
+    box.setAttribute('data-ready', '');
+    var btn = box.querySelector('.mapbox-start');
+    // 'auto': show the picture of the season the map will start in
+    if (box.dataset.season === 'auto') {
+      var m = new Date().getMonth();
+      btn.querySelector('img').src = '/photos/village/siviez-3d-map-' + (m >= 11 || m <= 3 ? 'winter' : 'zomer') + '.jpg';
+    }
+    btn.addEventListener('click', function () {
+      var src = btn.dataset.src;
+      if (window.innerWidth < 700) { location.href = src; return; } // phone: straight to full screen
+      var f = document.createElement('iframe');
+      f.src = src; f.title = '3D map of Siviez'; f.allow = 'fullscreen';
+      var frame = btn.parentNode; frame.innerHTML = ''; frame.appendChild(f);
+    });
+  });
+</script>
