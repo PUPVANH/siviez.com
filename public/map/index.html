@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Siviez 3D map</title>
 <meta name="description" content="Interactive 3D map of Siviez in the Swiss Alps: lifts, slopes, walks and the Cleuson dam.">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Barlow:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<!-- lettertypes van siviez.com -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /* ---------- KLEUREN EN LETTERTYPE ---------- */
 :root{--sky:#2563ad;--ink:#0d2240;--paper:#fff;--pink:#f0257c}
@@ -73,6 +74,24 @@ body.verf button[aria-pressed=true]{background:#22344f;color:#fffaf0}
 body.verf #labels span{background:none;color:#14243c;font-size:16px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 7px #fff}
 body.verf #labels span.on{color:#c21d2b}
 @media(max-width:600px){.stijl{left:14px;right:14px;top:80px;flex-wrap:nowrap;justify-content:space-between;gap:3px}.stijl button{padding:0 7px;font-size:13px}}
+/* ---------- HUISSTIJL SIVIEZ.COM: dezelfde kleuren en letters als de site ----------
+   forest #0F2622 · ivory #F4F0E8 · gold #C8A35F · ember (oranje) #E85D2F
+   Wil je de oude look terug? Haal dit blok weg. */
+:root{--sky:#0F2622;--ink:#0F2622;--paper:#F4F0E8;--pink:#E85D2F}
+body.zomer{--sky:#0F2622}
+body,button,body.verf *{font-family:Inter,system-ui,sans-serif}
+h1,#info h2,body.verf h1,body.verf #info h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1+p,body.verf h1+p{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.7}
+#labels span,body.verf #labels span{font-family:Inter,sans-serif;font-weight:600;font-size:14px}
+body.verf button,body.verf #info,body.verf header>div:first-child{background:#F4F0E8;color:#0F2622;border:1px solid rgba(15,38,34,.2);border-radius:4px}
+body.verf button[aria-pressed=true]{background:#0F2622;color:#F4F0E8}
+body.verf #labels span{color:#0F2622;text-shadow:0 0 3px #F4F0E8,0 0 3px #F4F0E8,0 0 5px #F4F0E8,0 0 7px #F4F0E8}
+body.verf #labels span.on{color:#E85D2F}
+body #labels span.pijl,body.verf #labels span.pijl{background:#C8A35F;color:#0F2622;font:600 12px/1.3 Inter,sans-serif}
+#sub .walk[aria-pressed=true]{background:#E85D2F}
+.groep[aria-expanded=true]{box-shadow:inset 0 -4px 0 #E85D2F,0 1px 6px rgba(15,38,34,.25)}
+button:focus-visible{outline-color:#C8A35F}
+#bron,body.verf #bron{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.5px;background:rgba(244,240,232,.88);color:#0F2622;text-shadow:none}
 </style>
 </head>
 <body>
@@ -154,7 +173,7 @@ const KLEUR = {
   winter:{dal:0xf4f8fc, helling:0xe3ecf5, rots:0x8b97a8, top:0xffffff, boom:0x2f5d50, dak:0xffffff, water:0xb9dcec, meer:0x8cc3dc},
   zomer: {dal:0x9cc25a, helling:0x6fa34a, rots:0x74777b, top:0x8f9294, boom:0x2c6b3f, dak:0x8f8a84, water:0x3fa3d0, meer:0x55cdc6}
 };
-let seizoen='winter',stijl='verf';
+let seizoen='winter',stijl='verf'; // de kaart start in de zomer: zie helemaal onderaan
 
 /* =====================================================================
    3. DE KAARTGEGEVENS (bron: swisstopo)
@@ -220,7 +239,7 @@ scene.add(zon,zon.target);
 
 const mat=c=>new THREE.MeshLambertMaterial({color:new THREE.Color(c).convertSRGBToLinear(),flatShading:true});
 const M={muur:mat(0xe9dcc3),balkon:mat(0x7a5238),raam:mat(0x33485c),dak:mat(0xffffff),beton:mat(0xc3c5c4),beton2:mat(0xa9adae),
-  staal:mat(0x5c6773),kabel:mat(0x2c3540),rood:mat(0xd8322a),geel:mat(0xffc52e),blauw:mat(0x2a6fc9),weg:mat(0x6d747c),wandel:mat(0xf0257c),wit:mat(0xffffff),
+  staal:mat(0x5c6773),kabel:mat(0x2c3540),rood:mat(0xd8322a),geel:mat(0xffc52e),blauw:mat(0x2a6fc9),weg:mat(0x6d747c),wandel:mat(0xE85D2F),wit:mat(0xffffff),
   water:mat(0xffffff),meer:mat(0xffffff),boom:mat(0xffffff),stam:mat(0x5b4030),aarde:mat(0x6b5a4c),court:mat(0x3f9c78)};
 const mesh=(g,m,x=0,y=0,z=0,ouder=doel)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;ouder.add(o);return o};
 const blok=(b,h,d,m,x,y,z,ouder)=>mesh(new THREE.BoxGeometry(b,h,d),m,x,y+h/2,z,ouder);
@@ -820,8 +839,8 @@ kegel.castShadow=muts.castShadow=true;kegel.frustumCulled=muts.frustumCulled=fal
 const STIJLEN={
   strak:{naam:'Model'},
   verf:{naam:'Illustrated',lijn:1,sterk:.5,inkt:0x33425e,papier:1,licht:[150,215,255],streek:1,
-    winter:{dal:0xffffff,hel:0xd3e2f1,rots:0x74819c,top:0xffffff,meer:0x7fb7d3,oever:0xb9c4d2,boom:0x3e6652,lucht:[0x4f83b8,0xe3eef6]},
-    zomer:{dal:0xc6d079,hel:0x8fae5c,rots:0x918b88,top:0xd4d0cb,meer:0x4dbdb9,oever:0xcfc4ae,boom:0x4a7446,lucht:[0x7fb2d6,0xf5efe0]}}
+    winter:{dal:0xffffff,hel:0xd3e2f1,rots:0x74819c,top:0xffffff,meer:0x7fb7d3,oever:0xb9c4d2,boom:0x3e6652,lucht:[0x0F2622,0x2f4d55]},
+    zomer:{dal:0xc6d079,hel:0x8fae5c,rots:0x918b88,top:0xd4d0cb,meer:0x4dbdb9,oever:0xcfc4ae,boom:0x4a7446,lucht:[0x0F2622,0x2a4a40]}}
 };
 scene.traverse(o=>{if(o.material==M.aarde)o.receiveShadow=false});
 { // alles wat stilstaat per kleur samenvoegen tot één object: veel lichter voor je gsm
@@ -1043,6 +1062,7 @@ const teken=nu=>{
   requestAnimationFrame(teken);
 };
 requestAnimationFrame(teken);
+document.getElementById('b-zomer').click(); // start in de zomer (zet in commentaar of verwijder voor winter)
 }
 </script>
 </body>
