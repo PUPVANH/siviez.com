@@ -52,13 +52,14 @@ siviez.com/
 │   │   ├── ski.astro           # /ski   — winter & ski area
 │   │   ├── discover/
 │   │   │   └── village.astro   # /discover/village — the village guide
-│   │   └── appartement.astro   # /appartement — the apartment (Airbnb)
+│   │   ├── appartement.astro   # /appartement — the apartment (Airbnb), incl. FAQ
+│   │   └── 404.astro           # page shown for addresses that don't exist
 │   ├── styles/
 │   │   └── global.css          # Global styles & CSS variables
 │   └── data/
 │       └── siviez-places.json  # Local knowledge base (restaurants, lifts, landmarks)
 │
-├── docs/                       # Work documents (handleiding, roadbook, texts & SEO) + old update notes — not part of the site
+├── docs/                       # Texts & SEO document + old update notes — not part of the site
 ├── astro.config.mjs            # Astro config (site URL, sitemap integration)
 ├── vercel.json                 # Redirects (www → apex)
 ├── package.json
@@ -98,7 +99,8 @@ When adding a photo:
 | `/hike`         | `pages/hike.astro`       | Hiking guide (trails, bisses)    |
 | `/ski`          | `pages/ski.astro`        | Winter & 4 Vallées ski area      |
 | `/discover/village` | `pages/discover/village.astro` | Village guide          |
-| `/appartement`  | `pages/appartement.astro`| Rosablanche C34 apartment        |
+| `/appartement`  | `pages/appartement.astro`| Rosablanche C34 apartment + FAQ  |
+| (any wrong URL) | `pages/404.astro`        | "Page not found" with links home / apartment |
 
 The **navigation** (incl. the language switch) lives in
 `src/components/SiviezNav.astro` and is included on every page.
