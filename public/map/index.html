@@ -59,16 +59,25 @@ body.zomer .leg{display:inline}
 #labels span.twee{white-space:pre;text-align:center}
 #labels span.pijl{white-space:pre;text-align:left}
 .pijl b{display:inline-block;margin-right:5px}
-body #labels span.pijl,body #labels span.pijl{background:#ffc21a;color:#14181f;text-shadow:none;font:700 13px/1.3 'Barlow Semi Condensed',sans-serif;border-radius:3px;padding:3px 8px}
+body #labels span.pijl,body #labels span.pijl{background:rgba(255,194,26,.72);color:#14181f;text-shadow:none;font:700 12px/1.3 'Barlow Semi Condensed',sans-serif;border-radius:3px;padding:3px 8px}
 #labels span{touch-action:none;user-select:none;-webkit-user-select:none}
 .knoppen{position:fixed;right:20px;top:50%;transform:translateY(-50%);display:grid;gap:6px}
 .knoppen button{width:46px;height:46px;padding:0;display:grid;place-items:center}
 .knoppen svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
 #bron{font-size:13px;margin:6px 2px 0;opacity:.85}
-@media(max-width:600px){.knoppen{right:14px;top:44%}#info.klein p,#info.klein figure,#info.klein .boek{display:none}#info img{height:112px}#info.klein{padding:8px 14px}#info.klein h2{font-size:18px;margin:0}#bron{margin:4px 0 0}}
+@media(max-width:600px){.knoppen{right:14px;top:44%}#info img{height:112px}#bron{margin:4px 0 0}}
+/* ---------- VRIJ ZICHT ---------- */
+#info{background:rgba(255,255,255,.86);cursor:pointer;position:relative}
+#info h2{padding-right:26px}
+#info::after{content:"";position:absolute;right:18px;top:20px;width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+#info.klein{padding:8px 14px;width:max-content;max-width:100%}#info.klein h2{font-size:18px;margin:0}#info.klein p,#info.klein figure,#info.klein .boek{display:none}
+#info.klein::after{right:16px;top:17px;transform:rotate(-135deg)}
+#oog .streep{display:none}.kaal #oog .streep{display:inline}#oog{margin-bottom:8px}
+.kaal #labels,.kaal #info,.kaal #sub,.kaal #chips,.kaal header>div:first-child{display:none}.kaal header{justify-content:flex-end}
 /* ---------- LABELS OP DE KAART ---------- */
-body #labels span{background:rgba(255,255,255,.92);color:#14243c;box-shadow:0 1px 4px rgba(13,34,64,.35)}
+body #labels span{background:rgba(255,255,255,.62);color:#14243c;font-size:13px;padding:2px 7px;box-shadow:none;transition:background .15s} /* .62 = hoe doorzichtig de labels zijn: 0 is onzichtbaar, 1 is vol wit */
+body #labels span:hover{background:#fff}
 body #labels span.on{background:#c9202b;color:#fff}
 /* ---------- HUISSTIJL SIVIEZ.COM: dezelfde kleuren en letters als de site ----------
    forest #0F2622 · ivory #F4F0E8 · gold #C8A35F · ember (oranje) #E85D2F
@@ -79,12 +88,13 @@ body,button{font-family:Inter,system-ui,sans-serif}
 button{background:#F4F0E8;color:#0F2622;border:1px solid rgba(15,38,34,.2);border-radius:4px}
 button[aria-pressed=true]{background:#0F2622;color:#F4F0E8;border-color:rgba(244,240,232,.5)}
 header>div:first-child{background:#F4F0E8;color:#0F2622;border-radius:4px}
-#info{background:#F4F0E8;color:#0F2622;border-radius:4px}
+#info{background:rgba(244,240,232,.88);color:#0F2622;border-radius:4px}
 h1,#info h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;letter-spacing:-.01em}
 h1+p{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.7}
-body #labels span{font-family:Inter,sans-serif;font-weight:600;font-size:14px;background:rgba(244,240,232,.94);color:#0F2622;box-shadow:0 1px 4px rgba(15,38,34,.35)}
+body #labels span{font-family:Inter,sans-serif;font-weight:600;font-size:13px;background:rgba(244,240,232,.62);color:#0F2622}
+body #labels span:hover{background:#F4F0E8}
 body #labels span.on{background:#E85D2F;color:#fff}
-body #labels span.pijl{background:#C8A35F;color:#0F2622;font:600 12px/1.3 Inter,sans-serif}
+body #labels span.pijl{background:rgba(200,163,95,.78);color:#0F2622;font:600 12px/1.3 Inter,sans-serif}
 .boek{background:#E85D2F;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;border-radius:999px}
 .boek:hover{background:#c94a20}
 #sub .walk[aria-pressed=true]{background:#E85D2F}
@@ -101,6 +111,7 @@ button:focus-visible,.boek:focus-visible{outline-color:#C8A35F}
   <div class="season"><button id="b-winter" aria-pressed="true">Winter</button><button id="b-zomer" aria-pressed="false">Summer</button></div>
 </header>
 <div class="knoppen" id="bediening">
+  <button id="oog" aria-pressed="false" aria-label="Hide text"><svg viewBox="0 0 24 24"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/><path class="streep" d="M4 20L20 4"/></svg></button>
   <button data-d="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-d="uit" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
   <button data-d="draai" aria-label="Rotate"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3.5V8h-4.5"/></svg></button>
@@ -970,6 +981,8 @@ const wegwijzers=new THREE.Group(),skiwijzers=new THREE.Group();scene.add(wegwij
 const chips=document.getElementById('chips'),labels=document.getElementById('labels'),info=document.getElementById('info');
 let vlucht=null,gekozen=null;
 const rustig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const oog=document.getElementById('oog');oog.onclick=()=>{const uit=document.documentElement.classList.toggle('kaal');oog.setAttribute('aria-pressed',uit);oog.setAttribute('aria-label',uit?'Show text':'Hide text')}; // oogknop: alle tekst weg of terug
+info.onclick=e=>{if(!e.target.closest('a'))info.classList.toggle('klein')}; // tik op het kaartje om het in of uit te klappen
 const toonInfo=()=>{info.children[0].textContent=gekozen.naam.replace('\n',' ');info.children[1].textContent=gekozen.tekst;
   const [,,fig,a]=info.children;fig.hidden=!gekozen.foto;if(gekozen.foto){fig.children[0].src=gekozen.foto;fig.children[0].alt=fig.children[1].textContent=gekozen.fotoTekst} // foto
   a.hidden=!gekozen.link;if(gekozen.link){a.href=gekozen.link;a.textContent=gekozen.knopTekst;a.target=location.hostname.endsWith('siviez.com')?(window.top!==window?'_top':'_self'):'_blank';a.rel='noopener'}      // knop
